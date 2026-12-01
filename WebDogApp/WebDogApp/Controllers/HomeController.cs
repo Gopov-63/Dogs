@@ -12,16 +12,24 @@ namespace WebDogApp.Controllers
         {
             _logger = logger;
         }
-
+        
+        
         public IActionResult Index()
         {
             return View();
         }
 
-        public IActionResult Privacy()
+        public IActionResult Accessories()
         {
             return View();
         }
+
+        public IActionResult Contacts()
+        {
+            return View();
+        }
+
+
 
         [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
         public IActionResult Error()
