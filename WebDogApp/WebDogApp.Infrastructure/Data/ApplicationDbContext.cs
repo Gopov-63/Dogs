@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
+using WebDogApp.Infrastructure.Data.Domain;
 
 
 namespace WebDogApp.Infrastructure.Data
@@ -11,7 +12,7 @@ namespace WebDogApp.Infrastructure.Data
         {
             this.Database.EnsureCreated();
         }
-        public DbSet<Dog> dogs { get; set; }
-        public DbSet<Breed> breeds { get; set; }    
+        public DbSet<Dog> Dogs { get; set; }
+        public DbSet<Breed> Breeds { get; set; }    
     }
 }

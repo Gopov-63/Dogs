@@ -5,7 +5,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace WebDogApp.Infrastructure.Data
+namespace WebDogApp.Infrastructure.Data.Domain
 {
 
     public class Breed
