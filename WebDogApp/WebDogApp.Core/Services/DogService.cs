@@ -61,5 +61,32 @@ namespace WebDogApp.Core.Services
         }
 
 
+        public bool RemoveById(int dogId)
+        {
+            var dog = GetDogById(dogId);
+            if (dog == default(Dog))
+            {
+                return false;
+            }
+            _context.Remove(dog);
+            return _context.SaveChanges() != 0;
+        }
+
+        public bool UpdateDog(int dogId, string name, int age, int breedId, string picture)
+        {
+            var dog = GetDogById(dogId);
+            if (dog == default(Dog))
+            {
+                return false;
+            }
+            dog.Name = name;
+            dog.Age = age;
+            dog.Breed = _context.Breeds.Find(breedId);
+            dog.Picture = picture;
+            _context.Update(dog);
+            return _context.SaveChanges() != 0;
+        }
+
+
     }
 }
