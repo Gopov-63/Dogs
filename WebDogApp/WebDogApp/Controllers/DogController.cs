@@ -21,9 +21,9 @@ namespace WebDogApp.Controllers
 
 
         // GET: DogController
-        public IActionResult Index(string searchStringBreed, string searchStringName)
+        public IActionResult Index(string searchStringBreed, string searchStringName,string SearchStringAge)
         {
-            List<IndexVM> dogs = _dogService.GetDogs(searchStringBreed, searchStringName)
+            List<IndexVM> dogs = _dogService.GetDogs(searchStringBreed, searchStringName, SearchStringAge)
                 .Select(item => new IndexVM
                 {
                     Id = item.Id,

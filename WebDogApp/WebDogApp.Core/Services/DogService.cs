@@ -86,6 +86,30 @@ namespace WebDogApp.Core.Services
             _context.Update(dog);
             return _context.SaveChanges() != 0;
         }
+        public List<Dog> GetDogs(string searchStringBreed, string searchStringName, string searchStringAge)
+        {
+            List<Dog> dogs = _context.Dogs.ToList();
+            if (!string.IsNullOrEmpty(searchStringBreed) && !string.IsNullOrEmpty(searchStringName)
+                && !string.IsNullOrEmpty(searchStringAge))
+            {
+                dogs = dogs.Where(d => d.Breed.Name.Contains(searchStringBreed)
+                    && d.Name.Contains(searchStringName)
+                    && d.Age == int.Parse(searchStringAge)).ToList();
+            }
+            else if (!string.IsNullOrEmpty(searchStringBreed))
+            {
+                dogs = dogs.Where(d => d.Breed.Name.Contains(searchStringBreed)).ToList();
+            }
+            else if (!string.IsNullOrEmpty(searchStringName))
+            {
+                dogs = dogs.Where(d => d.Name.Contains(searchStringName)).ToList();
+            }
+            else if (!string.IsNullOrEmpty(searchStringAge))
+            {
+                dogs = dogs.Where(d => d.Age == int.Parse(searchStringAge)).ToList();
+            }
+            return dogs;
+        }
 
 
     }
