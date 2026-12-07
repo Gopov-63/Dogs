@@ -55,9 +55,16 @@ namespace WebDogApp.Controllers
         }
 
         // GET: DogController/Create
-        public ActionResult Create()
+        public IActionResult Create()
         {
-            return View();
+            var dog = new CreateVM();
+            dog.Breeds = _breedService.GetBreeds()
+                .Select(c => new BreedPairViewModel()
+                {
+                    Id = c.Id,
+                    Name = c.Name
+                }).ToList();
+            return View(dog);
         }
 
         // POST: DogController/Create
